@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <meta name="description" content="เว็บท่าไอทีที่รวมร้านแกดเจ็ต ตะกร้าสินค้า และเกมฝึกพิมพ์">
+    <title>IT Gadget &amp; Fun Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="IT Gadget & Fun Hub หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">⌘</span>
+        <span>IT Gadget <span class="brand-amp">&amp;</span> Fun Hub</span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="#shop">ร้านค้า</a>
+        <a href="#typing-game">เกมฝึกพิมพ์</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">☾</span> <span class="theme-label">โหมดกลางคืน</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DIGITAL PLAYGROUND</p>
+          <h1>โลกไอทีที่<br><span>สนุกกว่าที่เคย</span></h1>
+          <p class="hero-description">ช้อปแกดเจ็ตชิ้นโปรด แล้วพักสมองด้วยเกมฝึกพิมพ์ภาษาไทยในที่เดียว</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shop">เลือกช้อปเลย <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#typing-game">ลองเล่นเกม <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">
+            <div class="avatar-stack" aria-hidden="true"><span>🎧</span><span>⌨️</span><span>🖱️</span></div>
+            <span>เติมความสนุกให้วันธรรมดา</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="ภาพประกอบอุปกรณ์ไอที">
+          <div class="art-glow"></div>
+          <div class="art-card art-card-back"><span>✦</span><small>PLAY<br>YOUR WAY</small></div>
+          <div class="art-headphones">🎧</div>
+          <div class="art-keyboard">⌨️</div>
+          <div class="art-mouse">🖱️</div>
+          <div class="floating-tag"><span class="status-pulse"></span> พร้อมสนุกแล้ว</div>
+          <span class="sparkle sparkle-one">✳</span>
+          <span class="sparkle sparkle-two">✦</span>
+        </div>
+      </section>
+
+      <section class="welcome section-wrap" aria-labelledby="welcome-title">
+        <div class="welcome-icon" aria-hidden="true">✦</div>
+        <div class="welcome-copy">
+          <p class="eyebrow">PERSONALIZE YOUR SPACE</p>
+          <h2 id="welcome-title">ยินดีต้อนรับสู่ Hub!</h2>
+          <p id="welcomeMessage" aria-live="polite">ใส่ชื่อของคุณ แล้วมาสนุกไปด้วยกัน</p>
+        </div>
+        <form class="welcome-form" id="welcomeForm">
+          <label class="sr-only" for="userName">ชื่อของคุณ</label>
+          <input id="userName" name="userName" type="text" maxlength="40" placeholder="ชื่อของคุณ" autocomplete="given-name">
+          <button class="button button-dark" id="loginBtn" type="submit">เข้าสู่ระบบ <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="shop-section section-wrap" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK YOUR FAVORITE</p>
+            <h2 id="shop-title">ไอเทมโดนใจ <span class="heading-accent">.</span></h2>
+          </div>
+          <p class="section-aside">แกดเจ็ตดี ๆ ที่พร้อมไปกับคุณทุกวัน</p>
+        </div>
+        <div class="shop-layout">
+          <div class="product-grid" id="productList" aria-label="รายการสินค้า"></div>
+          <aside class="cart-panel" aria-labelledby="cart-title">
+            <div class="cart-heading">
+              <div class="cart-icon" aria-hidden="true">🛍️</div>
+              <div><h3 id="cart-title">ตะกร้าของฉัน</h3><p><span id="cartCount">0</span> รายการ</p></div>
+            </div>
+            <ul class="cart-list" id="cart" aria-live="polite">
+              <li class="cart-empty">ยังไม่มีสินค้าในตะกร้า<br><span>เลือกไอเทมที่ชอบได้เลย</span></li>
+            </ul>
+            <div class="cart-total">
+              <span>ยอดรวมทั้งหมด</span>
+              <strong id="cartTotal">฿0</strong>
+            </div>
+            <button class="button button-primary checkout-button" id="checkoutBtn" type="button" disabled>สั่งซื้อสินค้า <span aria-hidden="true">→</span></button>
+            <p class="cart-footnote">* ราคาสินค้ายังไม่รวมค่าจัดส่ง</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="game-section" id="typing-game" aria-labelledby="game-title">
+        <div class="game-wrap section-wrap">
+          <div class="game-intro">
+            <p class="eyebrow">THAI TYPING PRACTICE</p>
+            <h2 id="game-title">ฝึกพิมพ์ภาษาไทย<br>พิมพ์ได้ต่อเนื่อง</h2>
+            <p>ฝึกพิมพ์ประโยคภาษาไทยแบบสุ่ม พิมพ์ให้ครบแล้วระบบจะสุ่มประโยคใหม่ให้ต่อทันที ฝึกได้เรื่อย ๆ ตามความพร้อม</p>
+            <div class="game-badge"><span aria-hidden="true">ก</span> ประโยคภาษาไทย · สุ่มโจทย์</div>
+          </div>
+          <div class="typing-card">
+            <div class="typing-card-top">
+              <div><span class="live-dot"></span> TYPING PRACTICE</div>
+              <span class="round-label" id="roundLabel">ประโยคที่ 1</span>
+            </div>
+            <div class="typing-prompt" id="typingPrompt" aria-label="ประโยคสำหรับฝึกพิมพ์"></div>
+            <label class="sr-only" for="typingInput">พิมพ์ประโยคที่แสดงด้านบน</label>
+            <textarea id="typingInput" rows="2" placeholder="เริ่มพิมพ์ที่นี่..."></textarea>
+            <div class="typing-feedback" id="typingFeedback" aria-live="polite">เริ่มพิมพ์ประโยคด้านบนเพื่อฝึกได้เลย</div>
+            <div class="typing-stats">
+              <div><span class="stat-icon">◷</span><span class="stat-value" id="timeStat">00:00</span><span class="stat-label">เวลา</span></div>
+              <div><span class="stat-icon">◎</span><span class="stat-value" id="accuracyStat">100%</span><span class="stat-label">ความแม่นยำ</span></div>
+              <div><span class="stat-icon">⌁</span><span class="stat-value" id="speedStat">0</span><span class="stat-label">ตัวอักษร/นาที</span></div>
+            </div>
+            <div class="typing-actions">
+              <button class="restart-button" id="restartGameBtn" type="button">เริ่มฝึกใหม่ <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">⌘</span><span>IT Gadget <span class="brand-amp">&amp;</span> Fun Hub</span></a>
+      <p>ช้อปให้สนุก พักให้เต็มที่ ✦</p>
+      <span>© 2026 IT Gadget &amp; Fun Hub</span>
+    </footer>
+  </body>
+</html>
